@@ -1,0 +1,396 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+app/
+  public/
+    index.php
+config/
+  nginx/
+    default.conf
+.env.example
+.gitignore
+docker-compose.yml
+Dockerfile
+LICENSE
+README.md
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="app/public/index.php">
+<?php
+/**
+ * Laravel Course Environment Health Check
+ * MIT License - Ready for Chapter Template
+ */
+
+$required_php_version = '8.2.0';
+$required_extensions = ['bcmath', 'ctype', 'curl', 'dom', 'fileinfo', 'filter', 'hash', 'mbstring', 'openssl', 'pcre', 'pdo', 'session', 'tokenizer', 'xml', 'json', 'pdo_mysql'];
+
+$current_php_version = phpversion();
+$php_version_ok = version_compare($current_php_version, $required_php_version, '>=');
+
+$db_status = "Waiting for connection...";
+try {
+    $db_host = 'db';
+    $db_name = getenv('DB_DATABASE');
+    $db_user = getenv('DB_USERNAME');
+    $db_pass = getenv('DB_PASSWORD');
+    
+    $conn = new PDO("mysql:host=$db_host;dbname=$db_name", $db_user, $db_pass);
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $db_status = "✅ Connected to MariaDB";
+} catch(PDOException $e) {
+    $db_status = "❌ Error: " . $e->getMessage();
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laravel Course Setup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 py-10 px-4">
+    <div class="max-w-4xl mx-auto bg-white shadow-2xl rounded-2xl overflow-hidden border border-slate-200">
+        <div class="bg-red-600 p-8 text-white">
+            <h1 class="text-4xl font-extrabold tracking-tight">Laravel Environment Check</h1>
+            <p class="mt-2 text-red-100 opacity-90">Ready for Piotr Jura's Laravel Fundamentals Course</p>
+        </div>
+
+        <div class="p-8 grid md:grid-cols-2 gap-8">
+            <div class="space-y-6">
+                <section>
+                    <h2 class="text-lg font-bold text-slate-700 uppercase tracking-wider mb-3">PHP Status</h2>
+                    <div class="flex items-center gap-3 bg-slate-100 p-4 rounded-xl">
+                        <span class="text-2xl font-mono"><?php echo $current_php_version; ?></span>
+                        <?php echo $php_version_ok ? '<span class="text-green-600 font-bold">● OK</span>' : '<span class="text-red-600 font-bold">● FAIL</span>'; ?>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-lg font-bold text-slate-700 uppercase tracking-wider mb-3">DB & Tools</h2>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 border rounded-lg <?php echo strpos($db_status, '✅') !== false ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'; ?>">
+                            <strong>MariaDB:</strong> <span class="block mt-1"><?php echo $db_status; ?></span>
+                        </div>
+                        <a href="http://localhost:50000" target="_blank" class="block p-3 bg-blue-600 text-white rounded-lg text-center font-bold hover:bg-blue-700 transition">📂 Open Adminer (DB Manager)</a>
+                        <a href="http://localhost:58025" target="_blank" class="block p-3 bg-slate-800 text-white rounded-lg text-center font-bold hover:bg-slate-900 transition">📧 Open Mailpit (Email Test)</a>
+                    </div>
+                </section>
+            </div>
+
+            <section>
+                <h2 class="text-lg font-bold text-slate-700 uppercase tracking-wider mb-3">PHP Extensions</h2>
+                <div class="grid grid-cols-2 gap-2">
+                    <?php foreach ($required_extensions as $ext): ?>
+                        <div class="flex justify-between p-2 bg-slate-50 border rounded text-xs">
+                            <span class="font-medium"><?php echo $ext; ?></span>
+                            <?php echo extension_loaded($ext) ? '<span class="text-green-600">✔</span>' : '<span class="text-red-600">✘</span>'; ?>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+        </div>
+
+        <div class="bg-slate-100 p-4 text-center text-xs text-slate-500 border-t">
+            MIT License - Public Template for Laravel Learners
+        </div>
+    </div>
+</body>
+</html>
+</file>
+
+<file path="config/nginx/default.conf">
+server {
+    listen 80;
+    index index.php index.html;
+    error_log  /var/log/nginx/error.log;
+    access_log /var/log/nginx/access.log;
+    root /var/www/public; # Nota: punta alla cartella public di Laravel
+
+    location ~ \.php$ {
+        try_files $uri =404;
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;
+        fastcgi_pass app:9000; # "app" è il nome del servizio nel docker-compose
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param PATH_INFO $fastcgi_path_info;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+        gzip_static on;
+    }
+}
+</file>
+
+<file path=".env.example">
+# --- APP CONFIG ---
+APP_NAME=Laravel_Course
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://localhost:8080
+
+# --- DATABASE (Internal Docker connection) ---
+DB_CONNECTION=mysql
+DB_HOST=db
+DB_PORT=3306
+DB_DATABASE=laravel_db
+DB_USERNAME=user
+DB_PASSWORD=secret_password
+
+# --- MAIL (Mailpit) ---
+MAIL_MAILER=smtp
+MAIL_HOST=mailpit
+MAIL_PORT=1025
+MAIL_USERNAME=null
+MAIL_PASSWORD=null
+</file>
+
+<file path=".gitignore">
+# Docker
+.docker/
+dbdata/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Laravel / PHP
+vendor/
+.env
+composer.lock
+
+# Log files
+*.log
+</file>
+
+<file path="docker-compose.yml">
+services:
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel-app
+    image: laravel-app
+    restart: unless-stopped
+    working_dir: /var/www
+    environment:
+      - DB_DATABASE=${DB_DATABASE}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - "./app:/var/www"
+    networks:
+      - laravel-network
+    depends_on:
+      - db
+      - nginx
+      - mailpit
+    
+  nginx:
+    image: nginx:alpine
+    container_name: laravel-nginx
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - "./app:/var/www"
+      - "./config/nginx/default.conf:/etc/nginx/conf.d/default.conf"
+    networks:
+      - laravel-network
+
+  db:
+    image: mariadb:latest
+    container_name: laravel-db
+    restart: unless-stopped
+    ports:
+      - "53306:3306"
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE}
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_USER: ${DB_USERNAME}
+    volumes:
+      - dbdata:/var/lib/mysql
+    networks:
+      - laravel-network
+
+  adminer:
+    image: adminer:latest
+    container_name: laravel-adminer
+    restart: unless-stopped
+    ports:
+      - "50000:8080"
+    networks:
+      - laravel-network
+    depends_on:
+      - db
+  
+  mailpit:
+    image: "axllent/mailpit:latest"
+    container_name: laravel-mailpit
+    ports:
+      - "58025:8025"
+      - "51025:1025"
+    networks:
+      - laravel-network
+  
+networks:
+  laravel-network:
+    driver: bridge
+
+volumes:
+  dbdata:
+</file>
+
+<file path="Dockerfile">
+FROM php:8.2-fpm
+
+# Installa dipendenze di sistema
+RUN apt-get update && apt-get install -y \
+    git \
+    curl \
+    libpng-dev \
+    libonig-dev \
+    libxml2-dev \
+    zip \
+    unzip
+
+# Pulisce la cache
+RUN apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Installa estensioni PHP
+RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd
+
+# Installa Composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www
+
+RUN chown -R www-data:www-data /var/www
+</file>
+
+<file path="LICENSE">
+MIT License
+
+Copyright (c) 2026 Mauro De Rosa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</file>
+
+<file path="README.md">
+# Laravel Course Docker Starter Kit 🚀
+
+This repository provides a pre-configured Docker environment tailored for the [Udemy Laravel Beginner Fundamentals course](https://www.udemy.com/course/laravel-beginner-fundamentals/).
+
+## 🛠️ Features
+- **PHP 8.2-FPM** with all required Laravel extensions.
+- **Nginx** (Web Server) configured for Laravel.
+- **MariaDB** (Database) with external port mapping.
+- **Adminer** (Database Management) on port `50000`.
+- **Mailpit** (Local Email Testing) on port `58025`.
+
+## 🚀 Getting Started
+
+1. **Clone this repository**
+2. **Setup your environment:**
+```bash
+cp .env.example .env
+```
+
+3. **Launch Docker Compose:**
+```bash
+docker compose up -d
+```
+
+
+4. **Visit the Dashboard:**
+Go to `http://localhost:8080` to verify your installation.
+
+## 📦 Creating a Laravel Project
+
+Once the containers are running, you can install Laravel inside the `app` container:
+
+```bash
+docker exec -it laravel-app composer create-project laravel/laravel .
+```
+
+## 🛠️ Troubleshooting: Changing Database Credentials
+If you modify `DB_PASSWORD` or `DB_USERNAME` in your `.env` file after the first start, MariaDB won't recognize them because the data is already persisted in the volume.
+
+To apply new credentials, you must recreate the database volume:
+```bash
+docker compose down -v
+docker compose up -d
+```
+Note: This will delete all existing data in your local database.
+
+
+## ⚖️ License
+
+MIT License. Feel free to use it for your learning journey!
+</file>
+
+</files>

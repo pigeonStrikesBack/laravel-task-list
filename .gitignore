@@ -1,0 +1,15 @@
+# Docker
+.docker/
+dbdata/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Laravel / PHP
+vendor/
+.env
+composer.lock
+
+# Log files
+*.log
