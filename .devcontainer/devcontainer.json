@@ -1,0 +1,11 @@
+{
+  "name": "laravel task list",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/var/www/",
+  "customizations": {
+    "zed": {
+      "extensions": ["php", "html", "docker-compose"],
+    },
+  },
+}

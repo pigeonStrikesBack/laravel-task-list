@@ -1,5 +1,4 @@
 services:
-
   app:
     build:
       context: .
@@ -20,7 +19,7 @@ services:
       - db
       - nginx
       - mailpit
-    
+
   nginx:
     image: nginx:alpine
     container_name: laravel-nginx
@@ -59,7 +58,7 @@ services:
       - laravel-network
     depends_on:
       - db
-  
+
   mailpit:
     image: "axllent/mailpit:latest"
     container_name: laravel-mailpit
@@ -68,7 +67,7 @@ services:
       - "51025:1025"
     networks:
       - laravel-network
-  
+
 networks:
   laravel-network:
     driver: bridge
